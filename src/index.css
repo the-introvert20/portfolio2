@@ -2,27 +2,88 @@
 
 @layer base {
   :root {
+    /* ── Colour tokens ─────────────────────────────────────────── */
     --bg-obsidian: #050507;
     --bg-surface: rgba(14, 14, 18, 0.72);
     --text-primary: #f3efe7;
     --text-muted: #9ca3af;
     --accent-ember: #ff6b35;
     --accent-ice: #7dd3fc;
+
+    /* ── Typography tokens ─────────────────────────────────────── */
+    /*
+     * --font-display  Syne 600/700
+     *   Used for section headings, project titles, nav brand, and
+     *   anywhere a tight-tracked display weight is needed.
+     *   tracking: -0.02em  (set per usage, not globally)
+     *
+     * --font-mono  Fira Code 400/500/600
+     *   Used for all HUD labels, section indices (01–05), cube
+     *   progress counters, tech badges, navbar kicker, and code.
+     *   tabular-nums enabled on numeric spans.
+     *
+     * --font-serif  Instrument Serif (italic accent)
+     *   Kept for the Hero italic "transparent" word only.
+     */
+    --font-display: 'Syne', system-ui, -apple-system, sans-serif;
+    --font-mono:    'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+    --font-serif:   'Instrument Serif', Georgia, serif;
   }
 
   html {
     scroll-behavior: smooth;
     background-color: #050507;
     color: #f3efe7;
-    font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+    /*
+     * Fira Code is the default for all body copy, labels, nav, buttons,
+     * pills, captions, and UI elements. Syne overrides only headings via
+     * .font-serif-display. This single rule covers every text node so
+     * nothing can fall through to a system font.
+     */
+    font-family: var(--font-mono);
+    font-weight: 400;
+    line-height: 1.7;
     overflow-x: clip;
   }
 
   body {
     background-color: #050507;
     color: #f3efe7;
+    line-height: inherit;
     overflow-x: clip;
     margin: 0;
+  }
+
+  /*
+   * Paragraphs and list items: Fira Code 400, comfortable line-height.
+   * font-variant-numeric keeps any inline numbers tabular without a
+   * utility class on each element.
+   */
+  p, li {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    line-height: 1.7;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /*
+   * Interactive elements (buttons, links, inputs) default to Fira Code 500
+   * so labels read slightly bolder than body copy without being heavy.
+   */
+  button, a, input, select, textarea, label {
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+
+  /*
+   * Headings stay on Syne. These selectors are the only place Syne applies
+   * in the entire document outside of .font-serif-display utility class.
+   */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -32,12 +93,42 @@
   }
 }
 
+/*
+ * .font-serif-display
+ * Section headings and project face titles — Syne 700, -0.02em tracking.
+ * Mirrors the h1–h6 base rule above; use this class on elements that are
+ * semantically headings but rendered as non-heading tags (e.g. a styled div).
+ */
 .font-serif-display {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
+/*
+ * .font-mono-tech
+ * Explicit Fira Code for HUD labels, indices, badges, counters, kickers.
+ * tabular-nums keeps 01–05 and progress counters optically steady.
+ * Weight stays at the caller's choice; this class only locks the family
+ * and numeric features.
+ */
 .font-mono-tech {
-  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/*
+ * .font-serif-italic
+ * Instrument Serif italic — used ONLY for the Hero headline accent
+ * ("transparent"). Keeps the editorial serif contrast without
+ * polluting every heading with a different family.
+ */
+.font-serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 /* The handoff overlaps the final viewport with the real About section. */

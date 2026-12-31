@@ -126,6 +126,40 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
 ];
 
+export interface ToolkitRow {
+  index: string;
+  label: string;
+  pills: string[];
+}
+
+export const TOOLKIT_ROWS: ToolkitRow[] = [
+  {
+    index: '01',
+    label: 'Languages',
+    pills: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'C', 'C++'],
+  },
+  {
+    index: '02',
+    label: 'Frontend',
+    pills: ['React', 'Next.js', 'Tailwind CSS', 'Streamlit'],
+  },
+  {
+    index: '03',
+    label: 'Backend & data',
+    pills: ['REST APIs', 'Prisma', 'SQLite', 'Pandas', 'NumPy', 'Plotly', 'Google OAuth 2.0'],
+  },
+  {
+    index: '04',
+    label: 'AI / ML',
+    pills: ['RAG', 'FAISS', 'SentenceTransformers', 'Whisper', 'Ollama', 'Groq', 'IBM watsonx.ai', 'IBM Granite', 'Watson Assistant'],
+  },
+  {
+    index: '05',
+    label: 'Tools & platforms',
+    pills: ['Git', 'GitHub', 'VS Code', 'Vitest', 'Pega', 'IBM Cloud'],
+  },
+];
+
 export const SKILL_MARQUEE_ROWS: SkillGroup[] = [
   {
     category: 'Languages & Frontend',

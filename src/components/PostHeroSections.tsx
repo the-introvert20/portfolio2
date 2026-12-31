@@ -49,6 +49,11 @@ export function PostHeroSections() {
           if (alive && !userInteracted) alignHash(initialHash, 'instant');
         });
       }
+      // Font metrics are now final — realign all pinned/scrubbed triggers once.
+      if (alive) {
+        ScrollTrigger.sort();
+        ScrollTrigger.refresh();
+      }
     });
     let width = root.offsetWidth;
     let height = root.offsetHeight;
