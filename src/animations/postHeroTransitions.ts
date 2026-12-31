@@ -108,33 +108,6 @@ export function initPostHeroTransitions(root: HTMLElement) {
     }
   });
 
-  media.add('(prefers-reduced-motion: no-preference) and (min-height: 561px) and (min-width: 341px)', () => {
-    const track = root.querySelector<HTMLElement>('[data-cube-track]');
-    const stage = track?.querySelector<HTMLElement>('[data-cube-stage]');
-    const rotor = track?.querySelector<HTMLElement>('[data-cube]');
-    if (!track || !stage || !rotor) return;
-    const count = Number(track.dataset.cubeCount);
-    const step = Number(track.dataset.cubeStep);
-    let active = -1;
-    const updateFace = (progress: number) => {
-      const next = Math.min(count - 1, Math.max(0, Math.round(progress * (count - 1))));
-      if (next === active) return;
-      active = next;
-      track.dataset.activeFace = String(next);
-      track.dispatchEvent(new CustomEvent('cube-face-change', { detail: next }));
-    };
-    gsap.to(rotor, {
-      rotationY: -(count - 1) * step, transformStyle: 'preserve-3d', ease: 'none',
-      onUpdate() { updateFace(this.progress()); },
-      scrollTrigger: {
-        trigger: track, pin: stage, start: 'top top',
-        end: () => `+=${window.innerHeight * (count - 1)}`,
-        scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 1,
-        onRefresh: (self) => updateFace(self.progress),
-      },
-    });
-  });
-
   return () => media.revert();
 }
 

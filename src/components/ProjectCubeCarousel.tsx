@@ -29,9 +29,11 @@ export function ProjectCubeCarousel({ projects, cubeSize = 360, onInspect }: Pro
   const goToFace = (index: number) => {
     const track = trackRef.current;
     if (!track || count < 2) return;
+    // Mirrors showcaseChoreography segments: rise 0.20, spin 0.65, release 0.15 over 2 viewports.
+    const faceProgress = 0.2 + (0.65 / (count - 1)) * index;
     const top = window.scrollY + track.getBoundingClientRect().top;
     window.scrollTo({
-      top: top + window.innerHeight * index,
+      top: top + window.innerHeight * 2 * faceProgress,
       behavior: 'smooth',
     });
   };
@@ -60,7 +62,7 @@ export function ProjectCubeCarousel({ projects, cubeSize = 360, onInspect }: Pro
   }
 
   const cubeStyle = {
-    '--cube-size': `clamp(200px, min(${cubeSize}px, calc(100vw - 48px), calc(100svh - 240px)), ${cubeSize}px)`,
+    '--cube-size': `clamp(${cubeSize}px, 48vw, 560px)`,
     '--cube-depth': `calc(var(--cube-size) * ${depthRatio})`,
   } as CSSProperties;
 
@@ -76,10 +78,20 @@ export function ProjectCubeCarousel({ projects, cubeSize = 360, onInspect }: Pro
       style={cubeStyle}
     >
       <div data-cube-stage className="flex h-screen w-full flex-col items-center justify-center px-6 sm:px-10 pt-16">
-        <div className="w-full max-w-5xl">{heading}</div>
-        <div className="relative [width:var(--cube-size)] [height:var(--cube-size)] [perspective:1200px]">
+        <div data-work-header className="w-full max-w-5xl">{heading}</div>
+        <div
+          data-cube-wrap
+          data-work-cube-wrap
+          className="relative [width:var(--cube-size)] [height:var(--cube-size)] [perspective:1600px]"
+        >
           <div className="absolute inset-0 [transform:translateZ(calc(-1*var(--cube-depth)))] [transform-style:preserve-3d]">
-            <div data-cube-rotor data-cube data-faces={count} className="relative h-full w-full [transform-style:preserve-3d]">
+            <div
+              data-cube-rotor
+              data-cube
+              data-faces={count}
+              data-work-cube
+              className="relative h-full w-full [transform-style:preserve-3d]"
+            >
               {projects.map((project, index) => (
                 <div
                   key={project.id}

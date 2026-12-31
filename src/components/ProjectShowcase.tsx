@@ -1,13 +1,25 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import { GithubIcon } from './ui/Icons';
+import { useGSAP } from '../animations/gsapSetup';
+import { initSelectedWorkCube } from '../animations/showcaseChoreography';
 import { PROJECTS, type ProjectItem } from '../data/portfolio';
 import { ProjectCubeCarousel } from './ProjectCubeCarousel';
 
 export function ProjectShowcase() {
   const prefersReduced = useReducedMotion();
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const showcaseRef = useRef<HTMLElement>(null);
+
+  // Single pinned timeline scoped to the showcase wrapper (#work).
+  // Heading → Cube Rise → Spin → Release; no once/clearProps so it replays both ways.
+  useGSAP(() => {
+    const root = showcaseRef.current;
+    if (!root) return;
+    const disposeShowcase = initSelectedWorkCube(root);
+    return () => disposeShowcase();
+  }, { scope: showcaseRef });
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -19,7 +31,7 @@ export function ProjectShowcase() {
   }, [selectedProject]);
 
   return (
-    <section id="work" className={`relative z-10 ${prefersReduced || PROJECTS.length <= 1 ? 'py-24 sm:py-32 px-6 sm:px-10' : ''}`}>
+    <section ref={showcaseRef} id="work" className={`relative z-10 ${prefersReduced || PROJECTS.length <= 1 ? 'py-24 sm:py-32 px-6 sm:px-10' : ''}`}>
       <ProjectCubeCarousel projects={PROJECTS} cubeSize={360} onInspect={setSelectedProject} />
 
       {/* Project Detail Modal */}
