@@ -172,8 +172,9 @@ function HeroContent({
           style={headlineStyle}
           className="font-serif-display text-5xl sm:text-6xl lg:text-[4.6rem] leading-[0.98] tracking-[-0.02em] text-[#f3efe7]"
         >
-          Building <span className="font-serif-italic italic text-[#ff6b35]">transparent</span>{' '}
-          software &amp; grounded AI systems.
+          Don&apos;t Assume<br />
+          it Works,<br />
+          <span className="text-[#ff6b35]">Prove it</span>
         </motion.h1>
 
         <motion.p
