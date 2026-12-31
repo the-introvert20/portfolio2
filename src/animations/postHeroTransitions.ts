@@ -1,26 +1,104 @@
 import { gsap } from 'gsap';
 
-export function initAboutBoxStagger(root: HTMLElement) {
-  const aboutBody = root.querySelector<HTMLElement>('[data-about-body]');
-  const boxes = Array.from(root.querySelectorAll<HTMLElement>('[data-about-box]'));
-  if (!aboutBody || !boxes.length) return;
+/**
+ * About section (01) — pinned, beat-driven scrub sequence.
+ *
+ * Pins the section at the top of the viewport for 260 % of its own
+ * height so the scroll wheel fully controls pacing, even on fast
+ * trackpads.  Explicit pauses between beats give the reader time to
+ * absorb each piece before the next one arrives.
+ *
+ * Timeline positions (virtual 0 → 1, mapped linearly onto the scrub):
+ *
+ *   0.00 → 0.16   [data-about-header]    fade in            (autoAlpha 0→1)
+ *   — pause 0.08 —
+ *   0.24 → 0.48   [data-about-bio]       slide from left    (x -72→0)
+ *   — pause 0.08 —
+ *   0.56 → 0.74   [data-about-education] slide from right   (x  72→0)
+ *   — pause 0.06 —
+ *   0.80 → 0.96   [data-about-certs]     slide from right   (x  72→0)
+ *   0.96 → 1.00   hold — natural gap before unpin
+ *
+ * ScrollTrigger:
+ *   pin: true  |  start: "top top"  |  end: "+=260%"
+ *   anticipatePin: 1  |  scrub: 2.2  |  invalidateOnRefresh: true
+ *
+ * Rules kept:
+ *   • No once: true
+ *   • No clearProps: "transform"
+ *   • Fully reversible — fromTo holds both states at all times
+ *   • gsap.set calls are inside the matchMedia callback so
+ *     reduced-motion users see all elements visible immediately
+ */
+export function initAboutScrollSequence(root: HTMLElement) {
+  const section = root.querySelector<HTMLElement>('#about');
+  const header  = root.querySelector<HTMLElement>('[data-about-header]');
+  const bio     = root.querySelector<HTMLElement>('[data-about-bio]');
+  const edu     = root.querySelector<HTMLElement>('[data-about-education]');
+  const certs   = root.querySelector<HTMLElement>('[data-about-certs]');
 
-  const offsets = {
-    x: (index: number) => [-36, 36, 30][index] ?? 0,
-    y: (index: number) => index === 2 ? 24 : 0,
-  };
-  gsap.set(boxes, { autoAlpha: 0, ...offsets });
-  gsap.timeline({
+  if (!section || !header || !bio || !edu || !certs) return;
+
+  // Hide all four before the pin window opens.
+  // autoAlpha = opacity + visibility, keeping invisible items out of tab order.
+  gsap.set([header, bio, edu, certs], { autoAlpha: 0 });
+  gsap.set(bio,   { x: -72 });
+  gsap.set(edu,   { x:  72 });
+  gsap.set(certs, { x:  72 });
+
+  const tl = gsap.timeline({
     scrollTrigger: {
-      trigger: aboutBody,
-      start: 'top 88%',
-      end: 'top 32%',
-      scrub: 1.2,
+      trigger:             section,
+      pin:                 true,
+      start:               'top top',
+      end:                 '+=260%',
+      anticipatePin:       1,
+      scrub:               2.2,
       invalidateOnRefresh: true,
     },
-  }).fromTo(boxes, { autoAlpha: 0, ...offsets }, {
-    autoAlpha: 1, x: 0, y: 0, duration: 0.45, ease: 'power2.out', stagger: 0.22,
   });
+
+  // Beat 1 — header fades in (0.00 → 0.16)
+  tl.fromTo(
+    header,
+    { autoAlpha: 0, y: 0 },
+    { autoAlpha: 1, y: 0, ease: 'none', duration: 0.16 },
+    0,
+  );
+
+  // pause 0.16 → 0.24
+
+  // Beat 2 — bio slides from left (0.24 → 0.48)
+  tl.fromTo(
+    bio,
+    { autoAlpha: 0, x: -72 },
+    { autoAlpha: 1, x: 0, ease: 'power2.out', duration: 0.24 },
+    0.24,
+  );
+
+  // pause 0.48 → 0.56
+
+  // Beat 3 — education slides from right (0.56 → 0.74)
+  tl.fromTo(
+    edu,
+    { autoAlpha: 0, x: 72 },
+    { autoAlpha: 1, x: 0, ease: 'power2.out', duration: 0.18 },
+    0.56,
+  );
+
+  // pause 0.74 → 0.80
+
+  // Beat 4 — certs slides from right (0.80 → 0.96)
+  tl.fromTo(
+    certs,
+    { autoAlpha: 0, x: 72 },
+    { autoAlpha: 1, x: 0, ease: 'power2.out', duration: 0.16 },
+    0.80,
+  );
+
+  // Hold 0.96 → 1.00: anchor total duration so the scrub holds
+  // fully-revealed state briefly before unpinning into 02 · Work.
+  tl.set({}, {}, 1.0);
 }
 
 /** Creates the post-hero choreography inside the caller's GSAP context. */
@@ -28,7 +106,8 @@ export function initPostHeroTransitions(root: HTMLElement) {
   const media = gsap.matchMedia();
 
   media.add('(prefers-reduced-motion: no-preference)', () => {
-    initAboutBoxStagger(root);
+    // ── About (01) pinned beat sequence ───────────────────────────
+    initAboutScrollSequence(root);
 
     const wipe = root.querySelector<HTMLElement>('[data-st-wipe]');
 
@@ -110,4 +189,3 @@ export function initPostHeroTransitions(root: HTMLElement) {
 
   return () => media.revert();
 }
-
