@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #050507;
+    --bg-surface: rgba(14, 14, 18, 0.72);
+    --text-primary: #f3efe7;
+    --text-muted: #9ca3af;
+    --accent-ember: #ff6b35;
+    --accent-ice: #7dd3fc;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #050507;
+    color: #f3efe7;
+    font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #050507;
+    color: #f3efe7;
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-serif-display {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* The handoff overlaps the final viewport with the real About section. */
+main[data-handoff-active] [data-hero-handoff] {
+  height: 340vh;
+}
+
+main[data-handoff-active] [data-hero-stage] {
+  position: relative;
+  top: 0;
+}
+
+main[data-handoff-active] [data-post-hero] {
+  margin-top: -100vh;
+}
+
+/* Hash navigation should always expose the destination heading. */
+section:target:not(#about) [data-section-heading] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Keyboard focus must remain visible even before a scroll reveal completes. */
+.dissolve-in-place:focus-within {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+
+
+/* Dark Black Metallic-Glass Surface */
+.metallic-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(24, 24, 30, 0.78) 0%,
+    rgba(10, 10, 14, 0.86) 52%,
+    rgba(18, 19, 24, 0.76) 100%
+  );
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 20px 50px -15px rgba(0, 0, 0, 0.8);
+}
+
+.metallic-glass-hover {
+  transition: border-color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
+}
+
+.metallic-glass-hover:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 1px rgba(125, 211, 252, 0.12),
+    0 24px 60px -15px rgba(0, 0, 0, 0.9);
+}
+
+.metallic-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(32, 32, 38, 0.82) 0%,
+    rgba(14, 14, 18, 0.9) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Marquee Animations */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 38s linear infinite;
+}
+
+.marquee-group:hover .animate-marquee-left,
+.marquee-group:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}

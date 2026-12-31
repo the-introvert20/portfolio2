@@ -1,0 +1,14 @@
+.cube-fallback {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce), (max-height: 560px), (max-width: 340px) {
+  .cube-track,
+  .cube-scroll-hint {
+    display: none;
+  }
+
+  .cube-fallback {
+    display: block;
+  }
+}

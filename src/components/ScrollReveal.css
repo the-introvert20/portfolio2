@@ -1,0 +1,54 @@
+.scroll-reveal {
+  position: relative;
+  z-index: 10;
+}
+
+@keyframes section-enter {
+  from {
+    opacity: 0;
+    transform: translateY(36px) scale(0.985);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 85%) {
+    .scroll-reveal {
+      animation: section-enter linear both;
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+
+  .scroll-reveal[data-reveal='pending'] {
+    opacity: 0;
+    transform: translateY(36px) scale(0.985);
+    filter: blur(4px);
+  }
+
+  .scroll-reveal[data-reveal='visible'] {
+    animation: section-enter 550ms ease-out both;
+  }
+
+  .scroll-reveal:focus-within {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
