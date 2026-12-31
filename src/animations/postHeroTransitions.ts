@@ -32,12 +32,13 @@ import { gsap } from 'gsap';
  */
 export function initAboutScrollSequence(root: HTMLElement) {
   const section = root.querySelector<HTMLElement>('#about');
+  const track   = root.querySelector<HTMLElement>('[data-about-track]');
   const header  = root.querySelector<HTMLElement>('[data-about-header]');
   const bio     = root.querySelector<HTMLElement>('[data-about-bio]');
   const edu     = root.querySelector<HTMLElement>('[data-about-education]');
   const certs   = root.querySelector<HTMLElement>('[data-about-certs]');
 
-  if (!section || !header || !bio || !edu || !certs) return;
+  if (!section || !track || !header || !bio || !edu || !certs) return;
 
   // Hide all four before the pin window opens.
   // autoAlpha = opacity + visibility, keeping invisible items out of tab order.
@@ -47,6 +48,13 @@ export function initAboutScrollSequence(root: HTMLElement) {
   gsap.set(certs, { x:  72 });
 
   const tl = gsap.timeline({
+    onUpdate() {
+      // Disable pointer-events on the content wrapper once it has
+      // dissolved far enough that clicks would ghost through to the
+      // section below.  Runs on every scrub tick, reversible.
+      const opacity = Number(gsap.getProperty(track, 'opacity'));
+      track.style.pointerEvents = opacity < 0.05 ? 'none' : '';
+    },
     scrollTrigger: {
       trigger:             section,
       pin:                 true,
@@ -98,7 +106,14 @@ export function initAboutScrollSequence(root: HTMLElement) {
 
   // Hold 0.96 → 1.00: anchor total duration so the scrub holds
   // fully-revealed state briefly before unpinning into 02 · Work.
-  tl.set({}, {}, 1.0);
+  // Exit 1.00 → 1.18: dissolve the whole track in place — no y motion,
+  // no scale, just autoAlpha + blur so the section fades where it sits.
+  tl.fromTo(
+    track,
+    { autoAlpha: 1, filter: 'blur(0px)', y: 0 },
+    { autoAlpha: 0, filter: 'blur(5px)', y: 0, ease: 'none', duration: 0.18 },
+    1.0,
+  );
 }
 
 /** Creates the post-hero choreography inside the caller's GSAP context. */
