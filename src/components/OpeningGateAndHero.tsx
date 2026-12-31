@@ -7,7 +7,7 @@ import {
   useTransform,
   type MotionValue,
 } from 'framer-motion';
-import { ArrowDown, ArrowRight, ArrowUpRight, Music, SkipForward } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Maximize2, Minimize2, Music, SkipForward } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 const DitherVeil = lazy(() => import('./ui/DitherVeil'));
@@ -17,6 +17,8 @@ interface OpeningGateAndHeroProps {
   gateProgress: MotionValue<number>;
   audioPlaying: boolean;
   onToggleAudio: () => void;
+  isFullscreen: boolean;
+  onToggleFullscreen: () => void;
 }
 
 export function OpeningGateAndHero({
@@ -24,6 +26,8 @@ export function OpeningGateAndHero({
   gateProgress,
   audioPlaying,
   onToggleAudio,
+  isFullscreen,
+  onToggleFullscreen,
 }: OpeningGateAndHeroProps) {
   const prefersReduced = useReducedMotion();
   const [heroInteractive, setHeroInteractive] = useState(Boolean(prefersReduced));
@@ -91,6 +95,15 @@ export function OpeningGateAndHero({
               className="group inline-flex items-center gap-2.5 rounded-full metallic-glass metallic-glass-hover px-5 py-2.5 text-xs font-mono-tech uppercase tracking-[0.18em] text-[#f3efe7] cursor-pointer">
               <Music className={`h-3.5 w-3.5 transition-colors ${audioPlaying ? 'text-[#7dd3fc]' : 'text-[#ff6b35]'}`} />
               <span>{audioPlaying ? 'Music on — Mute' : 'Turn on music'}</span>
+            </button>
+            <button type="button" onClick={onToggleFullscreen}
+              aria-label={isFullscreen ? 'Exit fullscreen (F)' : 'Enter fullscreen (F)'}
+              className="group inline-flex items-center gap-2.5 rounded-full metallic-glass metallic-glass-hover px-5 py-2.5 text-xs font-mono-tech uppercase tracking-[0.18em] text-[#f3efe7] cursor-pointer">
+              {isFullscreen
+                ? <Minimize2 className="h-3.5 w-3.5 text-[#7dd3fc]" />
+                : <Maximize2 className="h-3.5 w-3.5 text-[#9ca3af]" />}
+              <span>{isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}</span>
+              <kbd className="rounded border border-white/20 px-1.5 py-0.5 text-[10px] text-[#f3efe7]/60 normal-case">F</kbd>
             </button>
             <div className="flex flex-col items-center gap-2 text-[#9ca3af]">
               <span className="font-mono-tech text-[11px] uppercase tracking-[0.26em]">Scroll down</span>
@@ -294,12 +307,13 @@ function HeroContent({
           aria-checked={ditherEnabled}
           onClick={toggleDither}
           data-cursor-label="Toggle dither"
-          className="mt-3 inline-flex items-center gap-2 rounded-full metallic-pill px-3 py-1.5 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#d4d4d8] focus-visible:outline-2 focus-visible:outline-[#7dd3fc]"
+          className="mt-3 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-[#d4d4d8] focus-visible:outline-2 focus-visible:outline-[#7dd3fc]"
         >
-          <span>Dither effect</span>
-          <span aria-hidden="true" className={`relative h-4 w-7 rounded-full transition-colors ${ditherEnabled ? 'bg-[#ff6b35]' : 'bg-[#45454e]'}`}>
-            <span className={`absolute top-0.5 h-3 w-3 rounded-full bg-[#f3efe7] transition-transform ${ditherEnabled ? 'translate-x-3.5' : 'translate-x-0.5'}`} />
-          </span>
+          <span>Dither Effect</span>
+          <span
+            aria-hidden="true"
+            className={`h-2 w-2 rounded-full transition-colors ${ditherEnabled ? 'bg-[#ff5a26] shadow-[0_0_6px_2px_rgba(255,90,38,0.55)]' : 'bg-[#555560]'}`}
+          />
           <span>{ditherEnabled ? 'On' : 'Off'}</span>
         </button>
       </motion.div>

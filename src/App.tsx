@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { useScroll } from 'framer-motion';
+import { useFullscreenShortcut } from './hooks/useFullscreenShortcut';
 import { useGSAP } from './animations/gsapSetup';
 import { initHeroToAboutTransition, watchHeroLayout } from './animations/heroToAboutTransition';
 import { BackgroundSnow } from './components/BackgroundSnow';
@@ -13,6 +14,9 @@ import TargetCursor from './components/ui/TargetCursor';
 export default function App() {
   const gateRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLElement>(null);
+  // Fullscreen the document root to preserve native window scrolling.
+  const portfolioRootRef = useRef<HTMLElement | null>(typeof document === 'undefined' ? null : document.documentElement);
+  const { isFullscreen, toggleFullscreen } = useFullscreenShortcut(portfolioRootRef);
   const [audioPlaying, setAudioPlaying] = useState(false);
 
   // Scroll tracker strictly on the sticky gate wrapper (overflow-x: clip preserved)
@@ -70,6 +74,8 @@ export default function App() {
           gateProgress={gateProgress}
           audioPlaying={audioPlaying}
           onToggleAudio={handleToggleAudio}
+          isFullscreen={isFullscreen}
+          onToggleFullscreen={toggleFullscreen}
         />
 
         {/* Modular Sections */}

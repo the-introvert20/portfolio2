@@ -114,16 +114,14 @@ export function DynamicNavbar({
         className="
           w-full max-w-4xl
           pointer-events-auto
-          rounded-2xl
-          bg-[#0a0c10]/60
-          backdrop-blur-xl backdrop-saturate-150
-          border border-white/[0.08]
+          rounded-full
+          bg-[#0a0d12]/65
+          backdrop-blur-md backdrop-saturate-150
+          border border-white/10
           px-3 py-2
         "
         style={{
           boxShadow: GLASS_SHADOW,
-          // Specular top highlight lives in a pseudo-element equivalent via
-          // an extra inset shadow layered on top of the outer shadow stack.
           backgroundImage:
             'linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0) 60%)',
         }}
@@ -176,7 +174,7 @@ export function DynamicNavbar({
           </ul>
 
           {/* ── Right actions ─────────────────────────────────────────── */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
             {/* Audio toggle */}
             <button
               type="button"
@@ -205,11 +203,11 @@ export function DynamicNavbar({
             <a
               href="#contact"
               className={`
-                hidden sm:inline-flex items-center rounded-xl px-3.5 py-1.5
+                hidden sm:inline-flex items-center rounded-full px-3.5 py-1.5
                 text-xs font-mono-tech font-medium transition-all duration-200
                 ${activeSection === 'contact'
                   ? 'bg-[#ff6b35] text-[#050507]'
-                  : 'bg-[#ff6b35]/12 text-[#ff6b35] border border-[#ff6b35]/35 hover:bg-[#ff6b35] hover:text-[#050507]'}
+                  : 'border border-white/20 text-[#f3efe7]/80 hover:bg-white/[0.08] hover:text-[#f3efe7]'}
               `}
             >
               Contact
